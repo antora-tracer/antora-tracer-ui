@@ -98,8 +98,9 @@
   background: var(--panel-background);
 }
 
-/* Collapsible sidebar TOC (see js/10-toc-collapse.js) */
+/* Collapsible/resizable sidebar TOC (see js/10-toc-collapse.js) */
 .toc.sidebar {
+  position: relative;
   transition: flex-basis 0.3s ease;
 }
 
@@ -150,4 +151,42 @@
 .toc.sidebar.collapsed .toc-menu h3 {
   font-size: 0;
   justify-content: center;
+}
+
+/* Resizable sidebar TOC (see js/10-toc-collapse.js) */
+.toc.sidebar .toc-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 1;
+}
+
+.toc.sidebar .toc-resize-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 2px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.toc.sidebar .toc-resize-handle:hover::before,
+.toc.sidebar.resizing .toc-resize-handle::before {
+  background: var(--toc-border-color);
+}
+
+/* inline flex-basis is authoritative while dragging, so kill the collapse transition */
+.toc.sidebar.resizing {
+  transition: none;
+}
+
+body.toc-resizing {
+  cursor: col-resize;
+  user-select: none;
 }

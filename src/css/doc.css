@@ -8,6 +8,8 @@
   padding: 0 1rem 4rem;
 }
 
+/* the article is capped for readability; the sidebar TOC sits right next to it. The reader can
+   widen the column by dragging the border, which sets an inline max-width (see js/10-toc-collapse.js) */
 @media screen and (min-width: 1024px) {
   .doc {
     flex: auto;
@@ -15,20 +17,6 @@
     margin: var(--doc-margin--desktop);
     max-width: var(--doc-max-width--desktop);
     min-width: 0;
-    transition: max-width 0.3s ease;
-  }
-}
-
-/* reclaim the collapsed TOC gutter so the article widens (see js/10-toc-collapse.js) */
-@media screen and (min-width: 1024px) {
-  body.toc-collapsed .doc {
-    max-width: calc(var(--doc-max-width--desktop) + var(--toc-width) - 50px);
-  }
-}
-
-@media screen and (min-width: 1600px) {
-  body.toc-collapsed .doc {
-    max-width: calc(var(--doc-max-width--desktop) + var(--toc-width--widescreen) - 50px);
   }
 }
 
