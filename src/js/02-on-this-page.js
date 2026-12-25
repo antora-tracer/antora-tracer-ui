@@ -26,16 +26,41 @@
 
   var lastActiveFragment
   var links = {}
-  var list = headings.reduce(function (accum, heading) {
+  var list = document.createElement('ul')
+  var tocLevels = headings.map(function (heading) {
+    return parseInt(heading.nodeName.slice(1), 10) - 1
+  })
+  // nest the headings into a tree so each section can be collapsed (see js/11-toc-levels.js)
+  var stack = [{ level: -1, list: list }]
+  headings.forEach(function (heading, i) {
+    var level = tocLevels[i]
+    while (stack[stack.length - 1].level >= level) stack.pop()
+    var hasChildren = i + 1 < headings.length && tocLevels[i + 1] > level
+    var listItem = document.createElement('li')
+    listItem.className = 'toc-item'
+    listItem.dataset.level = level
+    // indent the text by depth (not the list box) so the left rail stays a straight line
+    listItem.style.setProperty('--toc-depth', stack.length - 1)
     var link = document.createElement('a')
     link.textContent = heading.textContent
     links[(link.href = '#' + heading.id)] = link
-    var listItem = document.createElement('li')
-    listItem.dataset.level = parseInt(heading.nodeName.slice(1), 10) - 1
+    if (hasChildren) {
+      listItem.classList.add('has-children')
+      var toggle = document.createElement('button')
+      toggle.className = 'toc-item-toggle'
+      toggle.type = 'button'
+      toggle.setAttribute('aria-label', 'Toggle section')
+      toggle.setAttribute('aria-expanded', 'true')
+      listItem.appendChild(toggle)
+    }
     listItem.appendChild(link)
-    accum.appendChild(listItem)
-    return accum
-  }, document.createElement('ul'))
+    stack[stack.length - 1].list.appendChild(listItem)
+    if (hasChildren) {
+      var sublist = document.createElement('ul')
+      listItem.appendChild(sublist)
+      stack.push({ level: level, list: sublist })
+    }
+  })
 
   var menu = sidebar.querySelector('.toc-menu')
   if (!menu) (menu = document.createElement('div')).className = 'toc-menu'
