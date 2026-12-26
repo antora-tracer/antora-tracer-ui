@@ -1,0 +1,111 @@
+= Traceable Item Rendering
+Author Name
+:page-toclevels: 2
+:description: Rendering fixture for the traceable-item styles.
+
+A rendering fixture for the traceable-item styles in this theme. It exists so the
+`openblock.tracer` and `tracer-status-*` rules in `src/css/doc.css` have something
+to render in the preview, where the Antora Tracer extension is not installed.
+
+Each block below therefore carries the header the extension emits —
+`[.tracer#ID, item, role=<role>, title="ID — <title>"]` — which renders exactly as an
+item block does on a site that uses the extension.
+
+Every item block gets the `tracer` class, which is what the theme's
+`.openblock.tracer > .title` rule keys on. The item's `role` becomes the class beside
+it; the theme does not style individual roles.
+
+== A plain item
+
+An item without a status renders with no badge.
+
+[.tracer#REQ-001, item, role=requirement, title="REQ-001 — Reverse-authored relationships are detected"]
+--
+The item body is ordinary content, so it inherits the document styles.
+--
+
+== Status badges
+
+An item that declares a `status` also gets `tracer-status-<slug>`, where the slug is
+the status lowercased with each run of non-alphanumeric characters collapsed to `-`.
+The theme ships a badge for five values.
+
+[.tracer.tracer-status-draft#REQ-002, item, role=requirement, title="REQ-002 — Draft requirement"]
+--
+Body of a requirement still being written.
+--
+
+[.tracer.tracer-status-review#REQ-003, item, role=requirement, title="REQ-003 — Requirement in review"]
+--
+Body of a requirement under review.
+--
+
+[.tracer.tracer-status-approved#REQ-004, item, role=requirement, title="REQ-004 — Approved requirement"]
+--
+Body of an approved requirement.
+--
+
+[.tracer.tracer-status-deprecated#REQ-005, item, role=requirement, title="REQ-005 — Deprecated requirement"]
+--
+Body of a deprecated requirement.
+--
+
+[.tracer.tracer-status-superseded#REQ-006, item, role=requirement, title="REQ-006 — Superseded requirement"]
+--
+Body of a superseded requirement.
+--
+
+Status is free-form, so a value the theme does not list renders no badge at all.
+`In Review` slugifies to `tracer-status-in-review`, which is not one of the five:
+
+[.tracer.tracer-status-in-review#REQ-007, item, role=requirement, title="REQ-007 — Status the theme does not style"]
+--
+Body of an item with an unlisted status.
+--
+
+=== A superseded item
+
+Beyond the badge, the extension appends the successor to the title, so the copy
+records what replaced it:
+
+[.tracer.tracer-status-superseded#REQ-008, item, role=requirement, title="REQ-008 — Old requirement (superseded by REQ-009)"]
+--
+Body of the superseded requirement.
+--
+
+== An embedded copy
+
+`tracer:embed[...]` renders an item defined on another page as a read-only block.
+The copy carries no anchor, so a page never shows the same ID twice, but it keeps the
+`tracer` and status classes:
+
+[.tracer.tracer-status-draft, item, role=design, title="ARC-005 — Zero overhead"]
+--
+Body copied from the definition.
+--
+
+== Item roles
+
+The item's `role` becomes the class beside `tracer`. Nothing in the theme depends on
+which role it is:
+
+[.tracer#DES-001, item, role=design, title="DES-001 — Design decision"]
+--
+Body of a design item.
+--
+
+[.tracer.tracer-status-approved#TEST-001, item, role=test, title="TEST-001 — Test case"]
+--
+Body of a test item.
+--
+
+== An authored role class
+
+A header may carry its own role classes, which render beside `tracer`. They are not
+the derived status class, so `.status-draft` here gets no badge while
+`tracer-status-draft` above does:
+
+[.tracer.status-draft#REQ-010, item, role=requirement, title="REQ-010 — Authored .status-draft"]
+--
+Body of an item whose header carries a hand-written role class.
+--
