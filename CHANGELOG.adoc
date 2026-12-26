@@ -16,7 +16,7 @@ Upstream releases are tagged `v1.0.0` through `v1.1.3`; the fork point is upstre
 * Left nav width 300px → 360px.
 * Right TOC width 198px → 265px; widescreen TOC 252px → 474px with its breakpoint moved from 1216px to 1600px.
 * Article + TOC row centered on wide screens (`main > .content { justify-content: center }`), so the leftover splits into equal side margins instead of trailing to the right of the TOC.
-* Per-section expand/collapse carets in the sidebar TOC, plus expand-all/collapse-all buttons in its header (`src/js/11-toc-levels.js`). The TOC list is now nested (`src/js/02-on-this-page.js`) with its left rail kept as one straight line at any depth; the mobile/embedded TOC gets the carets too.
+* Per-section expand/collapse carets in the sidebar TOC, plus an expand/collapse-all toggle in its header (`src/js/11-toc-levels.js`). The TOC list is now nested (`src/js/02-on-this-page.js`) with its left rail kept as one straight line at any depth; the mobile/embedded TOC gets the carets too.
 * Sidebar TOC resize handle now sets the **article** column width (the border between article and TOC) rather than the TOC width. The article starts at the theme's readable cap (`--doc-max-width--desktop`, 852px) and can be dragged wider for those who prefer it, up to the viewport (min 400px); the choice persists in `localStorage['content-width']`. Collapsing the TOC is unchanged.
 
 == Initial customization (2026-08-01 – 2026-08-05)

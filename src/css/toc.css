@@ -126,33 +126,24 @@
   transform: rotate(0deg);
 }
 
-/* Expand/collapse all sections */
-.toc .toc-menu .toc-levels {
-  display: flex;
-  gap: 0.25rem;
+/* Expand/collapse all sections — a single toggle whose icon flips with the state */
+.toc .toc-menu .toc-levels-toggle {
   margin-left: auto;
-}
-
-.toc .toc-menu .toc-levels button {
   width: 20px;
   height: 20px;
   padding: 0;
   border: none;
-  background: transparent no-repeat center / 100% 100%;
+  background: transparent url(../img/octicons-16.svg#view-unfold) no-repeat center / 100% 100%;
   cursor: pointer;
   opacity: 0.6;
 }
 
-.toc .toc-menu .toc-levels button:hover,
-.toc .toc-menu .toc-levels button:focus {
+.toc .toc-menu .toc-levels-toggle:hover,
+.toc .toc-menu .toc-levels-toggle:focus {
   opacity: 1;
 }
 
-.toc .toc-menu .toc-levels .toc-expand-all {
-  background-image: url(../img/octicons-16.svg#view-unfold);
-}
-
-.toc .toc-menu .toc-levels .toc-collapse-all {
+.toc .toc-menu .toc-levels-toggle.is-active {
   background-image: url(../img/octicons-16.svg#view-fold);
 }
 

@@ -1,13 +1,15 @@
 ;(function () {
   'use strict'
 
+  var toggleButton = null // the sidebar expand/collapse-all toggle, once built
+
   // Per-section carets are delegated so the embedded (mobile) TOC clone works too.
   document.addEventListener('click', function (e) {
     var toggle = e.target.closest && e.target.closest('.toc-item-toggle')
     if (!toggle) return
-    var item = toggle.parentNode
-    var collapsed = item.classList.toggle('collapsed')
+    var collapsed = toggle.parentNode.classList.toggle('collapsed')
     toggle.setAttribute('aria-expanded', String(!collapsed))
+    syncAll()
   })
 
   if (document.readyState === 'loading') {
@@ -25,33 +27,49 @@
     var title = menu && menu.querySelector('h3')
     if (!title || !menu.querySelector('.toc-item-toggle')) return // no sections to expand
 
-    function makeButton (className, label, onClick) {
-      var button = document.createElement('button')
-      button.type = 'button'
-      button.className = className
-      button.title = label
-      button.setAttribute('aria-label', label)
-      button.addEventListener('click', onClick)
-      return button
-    }
-
-    function setAll (collapsed) {
-      find('.toc-item.has-children', menu).forEach(function (item) {
-        item.classList.toggle('collapsed', collapsed)
-        var toggle = item.querySelector('.toc-item-toggle')
-        if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed))
-      })
-    }
-
-    var levels = document.createElement('span')
-    levels.className = 'toc-levels'
-    levels.appendChild(makeButton('toc-expand-all', 'Expand all sections', function () { setAll(false) }))
-    levels.appendChild(makeButton('toc-collapse-all', 'Collapse all sections', function () { setAll(true) }))
+    toggleButton = document.createElement('button')
+    toggleButton.type = 'button'
+    toggleButton.className = 'toc-levels-toggle'
+    toggleButton.addEventListener('click', function () {
+      setAll(!allCollapsed())
+    })
     // placed before the sidebar collapse button so the header controls cluster on the right
-    title.insertBefore(levels, title.querySelector('.toc-collapse-btn'))
+    title.insertBefore(toggleButton, title.querySelector('.toc-collapse-btn'))
+    syncAll()
   }
 
-  function find (selector, from) {
-    return [].slice.call((from || document).querySelectorAll(selector))
+  function menu () {
+    return document.querySelector('aside.toc.sidebar .toc-menu')
+  }
+
+  function sections () {
+    var m = menu()
+    return m ? [].slice.call(m.querySelectorAll('.toc-item.has-children')) : []
+  }
+
+  function allCollapsed () {
+    var items = sections()
+    return items.length > 0 && items.every(function (item) {
+      return item.classList.contains('collapsed')
+    })
+  }
+
+  function setAll (collapsed) {
+    sections().forEach(function (item) {
+      item.classList.toggle('collapsed', collapsed)
+      var toggle = item.querySelector('.toc-item-toggle')
+      if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed))
+    })
+    syncAll()
+  }
+
+  // the icon shows the current state (unfolded by default, folded when everything is collapsed)
+  function syncAll () {
+    if (!toggleButton) return
+    var collapsed = allCollapsed()
+    toggleButton.classList.toggle('is-active', collapsed)
+    var label = collapsed ? 'Expand all sections' : 'Collapse all sections'
+    toggleButton.title = label
+    toggleButton.setAttribute('aria-label', label)
   }
 })()
