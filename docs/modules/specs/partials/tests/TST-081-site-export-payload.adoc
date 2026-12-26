@@ -1,0 +1,8 @@
+[#TST-081, item, role=test, covers=REQ-532, title="Site export carries every comment under one site scope"]
+--
+Test method:: Run `node --test test/comments-overview.test.js`, which builds an export payload from a comment set.
+
+Expected evidence:: The payload is marked `scope: site` and carries the whole comment set, so one file represents the entire site.
+
+test/comments-overview.test.js
+--

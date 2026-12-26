@@ -1,0 +1,8 @@
+[#DEC-054, item, role=decision, kind=architecture, status=accepted, recorded_by=CHG-109, title="Phase 1 comment aggregation is offline, with no backend"]
+--
+Context:: Review comments are collected in the visitor's browser, and reviewers may work offline; a shared aggregation service would introduce a backend, accounts, and sync conflicts.
+Options:: A server-side aggregation service — merges reviewers' comments automatically, but adds a backend and authentication; browser-local aggregation with JSON export/import — no backend, but each browser holds only its own comments until a file is imported.
+Decision:: Phase 1 aggregates review comments offline in the browser, over the existing localStorage store, with JSON export/import to move a whole site's comments between browsers.
+Rationale:: annotate.js is deliberately zero-backend, so an offline phase 1 delivers the overview without new infrastructure and defers the backend cost until it is justified.
+Consequences:: The overview shows only what the current browser holds until a file is imported; a later backend phase would supersede this decision.
+--

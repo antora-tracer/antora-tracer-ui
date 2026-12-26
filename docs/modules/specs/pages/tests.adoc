@@ -1,0 +1,9 @@
+= Tests
+:traceability-links: true
+
+Each test item names what it verifies and the evidence it produces.
+Run the suite with `npm test` (`node --test test/`).
+
+include::partial$tests/TST-080-import-preserves-page.adoc[]
+
+include::partial$tests/TST-081-site-export-payload.adoc[]

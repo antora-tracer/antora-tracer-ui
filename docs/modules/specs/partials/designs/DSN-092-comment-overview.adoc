@@ -1,0 +1,12 @@
+[#DSN-092, item, role=design, status=proposed, recorded_by=CHG-109, realizes=REQ-530 REQ-531 REQ-532 REQ-533, architecture=none, references=DEC-053 DEC-054, title="Design for CHG-109: whole-site comment overview page"]
+--
+Context:: annotate.js keeps every review comment for a project in one localStorage blob (`annotate:<project>`), each tagged with the page it sits on, but the page UI reads only the current page's slice. REQ-529 and its refinements need the whole blob read, grouped, and addressable, without a backend (DEC-054).
+Approach:: A client-side script reads the project's comment blob and renders a page that groups every comment by its page; each entry links to `<page>#an=<id>`, which annotate.js already focuses on load. Export writes the whole blob to one file. Import parses a file and merges each comment under the page the file records, rather than re-homing comments to the importing page as the per-page import does.
+Architecture impact:: None. The change adds a client-side view over the existing storage contract and changes no architecture item.
+Alternatives and trade-offs:: A server aggregator would merge reviewers' comments automatically but adds a backend and authentication, which DEC-054 defers. Reusing annotate.js's per-page import would be smaller but re-homes every comment to the importing page, losing the page each comment belongs to.
+
+[plantuml]
+----
+include::example$diagrams/DSN-092-comment-overview.puml[]
+----
+--

@@ -1,0 +1,25 @@
+= Change
+
+A change is the entry point of the workflow.
+It records rationale, outcome, and out-of-scope fields, and links to the requirements it addresses and the decisions it records.
+
+Status: `proposed` → `refined` → `accepted` → `implemented` → `verified` → `closed` · `rejected`.
+
+An implementation change may carry optional shared external `externalId=<existing-item-id>` metadata in its item header. Local changes may omit it when they address applicable approved requirements.
+
+An accepted change must address at least one requirement.
+
+== Item template
+
+[source,asciidoc]
+----
+[#CHG-NNN, item, role=change, status=proposed, addresses=REQ-NNN, records=DEC-NNN DSN-NNN, updates=ARC-NNN, title="<change>"]
+--
+Rationale:: Why this change is needed.
+Outcome:: What it produces.
+Out-of-scope:: What it excludes.
+--
+----
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.

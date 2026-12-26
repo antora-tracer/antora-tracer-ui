@@ -1,0 +1,24 @@
+= Changes
+:traceability-links: true
+
+Add implementation changes using `tspec-new-change`.
+
+[source,asciidoc]
+----
+[#CHG-NNN, item, role=change, status=proposed, addresses=REQ-NNN, records=DEC-NNN DSN-NNN, updates=ARC-NNN, title="<change>"]
+--
+Rationale:: Why this change is needed.
+Outcome:: What it produces.
+Out-of-scope:: What it excludes.
+--
+----
+
+
+
+== Items
+
+Add each item's `include::partial$changes/<file>.adoc[]` line below.
+
+include::partial$changes/CHG-109-comment-overview-page.adoc[]
+
+include::partial$changes/superseded.adoc[opts=optional]

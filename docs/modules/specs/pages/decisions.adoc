@@ -1,0 +1,34 @@
+= Decisions
+:traceability-links: true
+
+Every choice is a `decision` item: `kind=business` for a domain or workflow choice, `kind=architecture` for a costly-to-reverse software architecture choice.
+
+[source,asciidoc]
+----
+[#DEC-NNN, item, role=decision, status=proposed, recorded_by=CHG-NNN, title="<decision>"]
+--
+Context:: Why this decision is needed.
+Options:: Alternatives with advantages and disadvantages.
+Decision:: What was decided.
+Rationale:: Why this option was selected.
+Consequences:: What follows.
+--
+----
+
+
+
+== Accepted
+
+Add each accepted decision's `include::partial$decisions/<file>.adoc[]` line below.
+An `accepted` decision governs the current workflow.
+
+include::partial$decisions/DEC-053-theme-is-its-own-product.adoc[]
+
+include::partial$decisions/DEC-054-offline-comment-aggregation.adoc[]
+
+== Proposed
+
+Add each not-yet-in-force decision's `include::partial$decisions/<file>.adoc[]` line below.
+A `proposed` decision is recorded but does not govern yet; move it to Accepted when it takes effect.
+
+include::partial$decisions/superseded.adoc[opts=optional]

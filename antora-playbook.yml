@@ -1,0 +1,25 @@
+site:
+  title: Antora Tracer Ui
+  start_page: antora-tracer-ui:specs:index.adoc
+content:
+  sources:
+    - url: .
+      start_path: docs
+      branches: HEAD
+antora:
+  extensions:
+    - require: '@antora-tracer/core/antora-extension'
+      config:
+        configPath: traceability.yml
+        generateMatrices: true
+        generateCoverage: true
+asciidoc:
+  extensions:
+    - asciidoctor-kroki
+  attributes:
+    kroki-fetch-diagram: true
+ui:
+  bundle:
+    url: https://github.com/antora-tracer/antora-tracer-ui/releases/download/v1.3.0/ui-bundle.zip
+output:
+  dir: ./build/site

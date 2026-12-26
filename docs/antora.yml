@@ -1,5 +1,11 @@
-name: antora-ui-default
+name: antora-tracer-ui
 version: ~
-title: Antora Default UI
+title: Antora Tracer UI
 nav:
 - modules/ROOT/nav.adoc
+- modules/specs/nav.adoc
+start_page: specs:index.adoc
+asciidoc:
+  attributes:
+    traceability-links: true
+    traceability-collapsible: true

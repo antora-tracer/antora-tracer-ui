@@ -1,0 +1,35 @@
+= Requirements
+:traceability-links: true
+
+Requirements describe observable obligations. The `level` values come from the ladder the project declares under `roleMetadata.requirement.levels` in `traceability.yml`, which defaults to `product`, `component`, `software`; `tspec levels requirement` reports it. Detailed requirements link to the broader requirement they refine.
+
+Group requirements by architectural container, then by functional area.
+Each area is one grouped partial named `<level>-<area>.adoc`; an area present at two levels keeps one heading with the broader level first.
+Take the containers from the xref:architecture.adoc[Building Block View]; add a new area include under the container its requirements belong to.
+When a use case leads to requirements in an area, that area names the use case in a `*Goals served:*` line, so the actor goal sits beside the requirements it produced.
+
+== <Container>
+
+Give the container a one-line description, then one `===` area heading per functional area, each with a single include line, for example `include::partial$requirements/component-workflow-cli.adoc[]`.
+An area with a use case leading to it carries a `*Goals served:*` line above its include, for example `*Goals served:* \xref:use-cases.adoc#UC-001[UC-001 — <actor goal>]`.
+
+== Review and annotation
+
+=== Site-wide comment overview
+
+include::partial$requirements/software-review-and-annotation.adoc[]
+
+== Requirement template
+
+[source,asciidoc]
+----
+[#REQ-NNN, item, role=requirement, level=component, status=draft, refines=REQ-PARENT, title="<observable obligation>"]
+--
+The system SHALL <observable behavior>.
+--
+----
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
+
+include::partial$requirements/superseded.adoc[opts=optional]

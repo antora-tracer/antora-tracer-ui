@@ -1,0 +1,71 @@
+= Writing Use Cases
+
+A `use_case` item describes a specific actor's goal and the observable interaction that achieves it.
+Keep the flow at a business level; requirements state detailed system obligations.
+
+== Traceability
+
+A use case may link to one or more requirements with `leads_to=REQ-NNN`.
+The inverse relation is `is_derived_from` when linking from a requirement to a use case.
+`leads_to` records provenance; pair it with a semantic association, which says how the requirement participates in the behaviour: `realizes` when the flow fulfills it, `constrained_by` when it bounds execution, `governed_by` when a business, legal, or policy requirement controls the behaviour, and `relies_on` when execution depends on an interface, data contract, resource, or prerequisite.
+A requirement that no use case flow can reach is traced through the architecture element, decision, or external structure that handles it instead, and a more detailed requirement does not inherit its parent's association.
+A requirement may refine a more general requirement with `refines=REQ-NNN`; the reverse relation is `refined_by`.
+Use cases do not refine other use cases: a use case's obligations are decomposed into the requirements it leads to, and those requirements carry the refinement relation.
+Use only configured relations and real target IDs; omit a link when no relevant target exists yet.
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
+
+== Placement
+
+Write each use case as its own partial under `docs/modules/specs/partials/use-cases/` and include it from `docs/modules/specs/pages/use-cases.adoc` under `== Items`.
+A superseded use case moves to `partials/use-cases/superseded.adoc` instead of staying among the live items.
+
+A use case leads to requirements rather than being filed with them; keep it out of the requirement areas.
+When it leads to requirements in a functional area, name it in that area's `*Goals served:*` line on the requirements page, so the goal is visible beside the requirements it produced.
+An area with no use case leading to it carries no `Goals served` line.
+
+== Writing a use case
+
+Identify a specific primary actor, preferably one defined by a project persona; generic labels such as "User" or "Author" hide important context.
+State the actor's goal and stakeholder benefit in the title and goal.
+Describe the trigger, preconditions, successful basic flow, meaningful alternate flows, exception flows, and verifiable postconditions.
+Write preconditions and postconditions as testable statements about state, and distinguish what is true before the trigger from what changes after success.
+Write the basic flow as an ordered AsciiDoc list in present tense, one observable actor action or system response per step, naming the actor or system that acts; the list marker supplies the numbering. Keep the basic flow free of conditional branches; a branch belongs in an alternate flow.
+Start each alternate flow with its condition and describe the resulting path or outcome. An alternate flow still reaches the goal; a path that fails, aborts, or is cancelled is an exception flow.
+State the success postcondition as the state after the basic flow or an alternate flow completes, and the minimal guarantee as what holds when no path reaches the goal, so a failed or abandoned run still leaves a defined state.
+Do not put implementation details such as API calls, field types, or internal events in use cases; capture those as requirements or design instead.
+Record realistic priority, frequency, and any open assumptions or references.
+
+== Item template
+
+[source,asciidoc]
+----
+[#UC-001, item, role=use_case, leads_to=REQ-NNN, realizes=REQ-NNN, title="<Specific actor> <action> <outcome>"]
+--
+.Use Case: <title>
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-001
+| Title | <actor> <action> <outcome>
+| Goal | <actor> does <action> so that <stakeholder benefit>
+| Primary Actor | <specific role or persona>
+| Preconditions | <testable state that is true before the trigger>
+| Trigger | <event that starts the use case>
+| Basic Flow |
+. <observable actor action or system response>
+. <observable actor action or system response>
+| Alternate Flows |
+. <condition>: <alternate steps and outcome>
+| Exception Flows |
+. <condition>: <failure path and resulting state>
+| Success Postconditions | <testable state after successful completion>
+| Minimal Guarantee | <testable state that holds when no path reaches the goal>
+| Priority | High / Medium / Low
+| Frequency | <how often>
+| Notes | <open questions, assumptions, or references>
+|===
+--
+----
+
+Do not invent actors, flow details, priorities, relation names, or target IDs.
+Ask for missing facts; record unresolved questions rather than presenting guesses as settled behavior.

@@ -1,0 +1,34 @@
+# Tracer Spec Workflow configuration.
+# Provider settings are user-owned; tracer-spec never creates tickets or changes ticket lifecycle state.
+
+# The workflow revision this project was scaffolded from. `tspec install` does
+# not compare it; it is the record a reader or a later command starts from.
+scaffoldedWith: 0.1.3
+
+# AsciiDoc content root. The workflow skills and the `tspec` CLI read this
+# instead of assuming `docs/`, so content may live elsewhere (for example,
+# `specs/`). Change it here and in antora-playbook.yml's content source.
+docsRoot: docs
+
+# The Antora playbook the graph-reading commands harvest. Leave it out when the
+# project root holds the default playbook; name it when the project keeps more
+# than one and one of them is canonical for the graph.
+# playbook: antora-playbook.yml
+
+# Technique skills to attach to a workflow stage, keyed by the shipped skill
+# that owns the stage (tspec-new-change, tspec-refine-change, tspec-apply-change,
+# tspec-archive, tspec-explore, tspec-refine-feature). The stage skill loads
+# each attached skill the project holds before it does the stage's work. Install
+# the skills yourself in a project harness directory; `tspec install --force`
+# never replaces them, and `tspec check --all` reports a key or a name that
+# resolves to nothing.
+# stageSkills:
+#   tspec-refine-change: [asd-ste100]
+
+tracker:
+  # none | github | jira | forgejo
+  provider: github
+
+  # GitHub: reach the tracker via the `gh` CLI.
+  github:
+    repo: antora-tracer/antora-tracer-ui

@@ -1,0 +1,24 @@
+[#REQ-529, item, role=requirement, level=software, status=approved, title="A site's review comments are managed from one place"]
+--
+The theme SHALL let a reviewer see and manage the review comments of an entire documentation site from one place, independent of the page in view.
+--
+
+[#REQ-530, item, role=requirement, level=software, status=approved, refines=REQ-529, title="List every comment of the site in one view"]
+--
+The theme SHALL display the review comments of every page of a documentation site in one view, naming the page each comment sits on.
+--
+
+[#REQ-531, item, role=requirement, level=software, status=approved, refines=REQ-529, title="Open a listed comment at its page"]
+--
+WHEN a reviewer selects a comment in the site view, the theme SHALL open that comment at its location on the page it sits on.
+--
+
+[#REQ-532, item, role=requirement, level=software, status=approved, refines=REQ-529, title="Export the site's comments as one file"]
+--
+The theme SHALL generate one file that holds every review comment of a documentation site.
+--
+
+[#REQ-533, item, role=requirement, level=software, status=approved, refines=REQ-529, title="Import a site comments file, restoring each comment to its page"]
+--
+WHEN a reviewer provides a site comments file, the theme SHALL add its comments, restoring each comment to the page it sits on.
+--

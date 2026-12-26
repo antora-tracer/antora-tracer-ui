@@ -1,0 +1,28 @@
+@startuml
+title Whole-site comment overview (CHG-109)
+actor Reviewer
+participant "Overview page" as View
+database "localStorage\nannotate:<project>" as Store
+file "comments file" as File
+
+group gather and list
+  Reviewer -> View : open overview
+  View -> Store : read blob
+  Store --> View : all comments, each with its page
+  View -> View : group by page
+  View --> Reviewer : list, each entry linking to <page>#an=<id>
+end
+
+group export
+  Reviewer -> View : export
+  View -> Store : read blob
+  View --> File : write one file
+end
+
+group import (routes by page)
+  Reviewer -> View : import file
+  View -> File : parse
+  View -> View : route each comment to the page it records
+  View -> Store : merge
+end
+@enduml

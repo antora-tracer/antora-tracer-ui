@@ -1,0 +1,38 @@
+= Use Cases
+:traceability-links: true
+
+Add use cases below, following the guidance in xref:guidance/use-case.adoc[Writing Use Cases].
+
+[source,asciidoc]
+----
+[#UC-001, item, role=use_case, leads_to=REQ-NNN, realizes=REQ-NNN, title="<Specific actor> <action> <outcome>"]
+--
+.Use Case: <title>
+[width=100%, cols="25h,75a"]
+|===
+| ID | UC-001
+| Title | <actor> <action> <outcome>
+| Goal | <actor> does <action> so that <stakeholder benefit>
+| Primary Actor | <specific role or persona>
+| Preconditions | <testable state before the trigger>
+| Trigger | <event that starts the use case>
+| Basic Flow |
+. <observable action or response>
+| Alternate Flows | <condition and alternate outcome, or none identified>
+| Exception Flows | <condition, failure path, and resulting state, or none identified>
+| Success Postconditions | <testable state after success>
+| Minimal Guarantee | <testable state that holds when no path reaches the goal>
+| Priority | High / Medium / Low
+| Frequency | <how often>
+| Notes | <open questions or references>
+|===
+--
+----
+
+
+
+== Items
+
+Add each item's `include::partial$use-cases/<file>.adoc[]` line below.
+
+include::partial$use-cases/superseded.adoc[opts=optional]

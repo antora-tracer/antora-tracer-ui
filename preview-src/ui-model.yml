@@ -128,6 +128,9 @@ page:
       - content: Traceable Item Rendering
         url: '/xyz/5.2/items.html'
         urlType: internal
+      - content: Comment Overview
+        url: '/xyz/5.2/comments.html'
+        urlType: internal
       - content: Keyboard Shortcuts
         url: '#'
         urlType: fragment

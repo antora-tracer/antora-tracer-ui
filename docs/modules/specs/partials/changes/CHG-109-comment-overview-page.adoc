@@ -1,0 +1,6 @@
+[#CHG-109, item, role=change, status=closed, addresses=REQ-529, records=DEC-053 DEC-054, title="Whole-site comment overview page"]
+--
+Rationale:: annotate.js keeps every review comment for a project in a single localStorage blob (`annotate:<project>`), but exposes only per-page export/import and per-page `#an=<id>` navigation, so a reviewer cannot see or manage a site's comments in one place.
+Outcome:: The theme renders a page that lists every comment across all pages, grouped by page; each comment links to its location via `<page>#an=<id>`; the page exports the site's comments as one JSON file and imports such a file, restoring each comment to its own page. Phase 1 runs offline in the browser (localStorage, no backend).
+Out-of-scope:: Server-side aggregation or sync, authentication, notifications, cross-browser merge, and any change to the per-page comment UI.
+--

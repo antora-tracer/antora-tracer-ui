@@ -1,0 +1,8 @@
+[#DEC-053, item, role=decision, kind=architecture, status=accepted, recorded_by=CHG-109, title="The theme is its own product with its own Tracer Spec project"]
+--
+Context:: The theme (`antora-tracer-ui`) is consumed by more than one site, released independently, and pinned by release URL, yet it holds no requirement graph of its own, so its requirements were recorded nowhere.
+Options:: Record theme requirements in a consumer's graph — cheap, but files the requirement where its owner is not; leave the theme unspecced — no traceability; give the theme its own Tracer Spec project — a setup cost, but the correct locus.
+Decision:: The theme is its own product with its own Tracer Spec project in the `antora-tracer-ui` repository.
+Rationale:: A requirement belongs to the product that owns it; a separately released, multi-consumer artifact earns its own graph, as `tracer-spec` already has.
+Consequences:: The theme gains a requirement baseline to maintain, and its changes are recorded and validated in the repository that ships them.
+--

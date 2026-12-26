@@ -13,8 +13,17 @@
   "browserslist": [
     "last 2 versions"
   ],
+  "scripts": {
+    "validate": "antora-tracer validate -i docs --config traceability.yml && antora-tracer lint -i docs --config traceability.yml --max-warnings 0 && tspec check --all",
+    "build": "npx antora antora-playbook.yml",
+    "test": "node --test test/"
+  },
   "devDependencies": {
+    "@antora/cli": "^3.1.0",
+    "@antora/site-generator": "^3.1.0",
+    "@antora-tracer/core": "^0.43.0",
     "@asciidoctor/core": "~2.2",
+    "asciidoctor-kroki": "^0.18.2",
     "@fontsource/roboto": "~4.5",
     "@fontsource/roboto-mono": "~4.5",
     "@vscode/gulp-vinyl-zip": "~2.5",

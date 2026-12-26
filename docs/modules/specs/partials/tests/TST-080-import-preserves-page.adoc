@@ -1,0 +1,8 @@
+[#TST-080, item, role=test, covers=REQ-533, title="Site import keeps each comment on its recorded page"]
+--
+Test method:: Run `node --test test/comments-overview.test.js`, which merges an incoming set holding a comment from another page and one reusing an existing id.
+
+Expected evidence:: Every incoming comment keeps the `page` it records — the id-colliding one is re-keyed, never re-homed — and the existing array is left unmutated.
+
+test/comments-overview.test.js
+--

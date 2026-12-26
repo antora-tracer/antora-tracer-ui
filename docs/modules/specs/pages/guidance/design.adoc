@@ -1,0 +1,50 @@
+= Change Design
+
+A design item records the technical approach for one refined implementation change. Create it after refining the requirements at the level change refinement owns and before creating temporary execution tasks. Keep the design after the change closes; tasks remain under `tspec/<change-id>/` and are removed by archive.
+
+Link the design to its change, relevant requirements, affected architecture items, and related decisions. Record material alternatives and trade-offs or state explicitly that the change has no architecture impact.
+
+== Placement
+
+Write each design as its own partial under `docs/modules/specs/partials/designs/` and include it from `docs/modules/specs/pages/designs.adoc`.
+That page gives each design its own `== CHG-NNN — <change>` section, titled with the change the design records, so the design appears in the page's contents list.
+Titling the section with the change rather than the design keeps the page keyed by the change a reader arrives with; the design's own title renders as a block title and does not reach the contents list.
+A superseded design moves to `partials/designs/superseded.adoc` instead of staying among the live items.
+
+A design SHALL carry a diagram when its approach turns on relations between parts — an ordered pipeline, a branch or guard sequence, a state transition, or a hand-off between components — since prose forces a reader to reconstruct them.
+Keep a design whose approach is three mechanical steps or a considered trade-off as prose: a picture that restates the text earns nothing.
+Keep the source as `<DSN-id>-<slug>.puml` under `docs/modules/specs/examples/diagrams/` and reference it from the design body with a diagram block whose body is the include, matching the xref:architecture.adoc[architecture guidance]:
+
+[source,asciidoc]
+-----
+[plantuml]
+----
+\include::example$diagrams/DSN-NNN-<slug>.puml[]
+----
+-----
+
+== Item template
+
+[source,asciidoc]
+----
+[#DSN-NNN, item, role=design, status=proposed, recorded_by=CHG-NNN, realizes=REQ-NNN, affects=ARC-NNN, references=DEC-NNN, title="Design for CHG-NNN: <change>"]
+--
+Context:: Requirements and architectural context.
+Approach:: How the change realizes the requirements.
+Architecture impact:: Affected ARC items and proposed updates, or none.
+Alternatives and trade-offs:: Material choices and consequences.
+--
+----
+
+An item's relation list is appended at the end of its body when the component sets `asciidoc.attributes.traceability-links`, so `tracer:links[]` is placement rather than a switch: write it only to put the list elsewhere, or `tracer:outgoing[]` / `tracer:incoming[]` to render one direction.
+A body with nothing else to say keeps the macro, because an item block with no content line is dropped at parse time.
+
+A design declares its architecture impact in exactly one of two forms: `affects=ARC-NNN` links to the architecture items it changes, or the `architecture=none` attribute on its item header when it changes none.
+
+[source,asciidoc]
+----
+[#DSN-NNN, item, role=design, status=proposed, architecture=none, title="Design for CHG-NNN: <change>"]
+----
+
+`tspec check --all` reports a design that declares neither form and one that declares both.
+State the same fact in the `Architecture impact` section: the attribute is what the check reads, and the section is what the reader reads.

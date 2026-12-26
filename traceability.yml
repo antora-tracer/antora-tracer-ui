@@ -1,0 +1,194 @@
+# Trace Spec Workflow configuration extending antora-tracer minimal.
+
+extends: minimal
+
+roles:
+  - change
+  - decision
+  - use_case
+  - architecture
+  - design
+  # legacy: retained so a superseded ADR stays readable; new choices use decision
+  - adr
+
+roleGuidance:
+  change:
+    page: docs/modules/specs/pages/guidance/change.adoc
+    idPrefix: CHG
+  decision:
+    page: docs/modules/specs/pages/guidance/decision.adoc
+    idPrefix: DEC
+  use_case:
+    page: docs/modules/specs/pages/guidance/use-case.adoc
+    idPrefix: UC
+  architecture:
+    page: docs/modules/specs/pages/guidance/architecture.adoc
+    idPrefix: ARC
+  design:
+    page: docs/modules/specs/pages/guidance/design.adoc
+    idPrefix: DSN
+  adr:
+    page: docs/modules/specs/pages/guidance/adr.adoc
+    idPrefix: ADR
+
+# The initial status a new item of a role carries. The tspec-write-item skill
+# reads it with `antora-tracer role-guidance <role> --json`; core stores and
+# reports these values and interprets none of them. A role that declares no
+# `initialStatus` carries no status attribute at all.
+#
+# The ordered requirement levels this project uses, broad to narrow, live under
+# the same key (`roleMetadata.requirement.levels`); the workflow skills and
+# `tspec check --all` resolve a requirement's `level` from there. The merge keeps
+# a project's override for one role without restating the rest, so a preset may
+# declare the same key. Absent, the ladder is `product`, `component`, `software`,
+# with the narrowest level owned by change refinement and the broader levels by
+# feature refinement.
+roleMetadata:
+  change:
+    initialStatus: proposed
+  requirement:
+    initialStatus: draft
+  decision:
+    initialStatus: proposed
+  architecture:
+    initialStatus: accepted
+  design:
+    initialStatus: proposed
+
+relations:
+  change:
+    requirement:
+      addresses:
+        reverse: addressed_by
+    decision:
+      records:
+        reverse: recorded_by
+    design:
+      records:
+        reverse: recorded_by
+    architecture:
+      updates:
+        reverse: updated_by
+    change:
+      refines:
+        reverse: refined_by
+  use_case:
+    requirement:
+      leads_to:
+        reverse: is_derived_from
+      realizes:
+        reverse: realized_by
+      constrained_by:
+        reverse: constrains
+      governed_by:
+        reverse: governs
+      relies_on:
+        reverse: relied_on_by
+  requirement:
+    requirement:
+      refines:
+        reverse: refined_by
+  design:
+    requirement:
+      realizes:
+        reverse: realized_by
+    architecture:
+      affects:
+        reverse: affected_by
+    decision:
+      references:
+        reverse: referenced_by
+  architecture:
+    architecture:
+      composes:
+        reverse: part_of
+    requirement:
+      realizes:
+        reverse: realized_by
+  decision:
+    decision:
+      supersedes:
+        reverse: superseded_by
+    adr:
+      supersedes:
+        reverse: superseded_by
+    architecture:
+      decides:
+        reverse: decided_by
+
+# The relations that record what a past change did rather than what is true
+# now. A link of one of them is not stale when the item it names is retired,
+# which keeps a supersession to the links that still claim current state.
+# `tspec check` reads this today; the pinned core does not read the key yet.
+historyRelations:
+  - updates
+  - affects
+  - records
+  - references
+
+matrices:
+  - name: changes-to-requirements
+    description: Changes traced to addressed requirements
+    rows: change
+    columns: [requirement]
+    coverageRelations:
+      requirement: [addresses]
+  - name: requirements-refinement
+    description: Requirements traced to more detailed requirements
+    rows: requirement
+    columns: [requirement]
+    coverageRelations:
+      requirement: [refines]
+workflow:
+  requirement:
+    states: [draft, reviewed, approved, superseded]
+    transitions:
+      draft: [reviewed]
+      reviewed: [approved, draft]
+      approved: [superseded]
+      superseded: []
+    baselined: [approved]
+  change:
+    states: [proposed, refined, accepted, implemented, verified, closed, rejected]
+    transitions:
+      proposed: [refined, rejected]
+      refined: [accepted, proposed]
+      accepted: [implemented, rejected]
+      implemented: [verified, accepted]
+      verified: [closed, implemented]
+      closed: []
+      rejected: []
+    # The change states that deliver a requirement they are connected to. The
+    # `tspec delivery` report reads this set rather than a fixed one, so a
+    # project that names its lifecycle differently reads its own vocabulary.
+    delivered: [implemented, verified, closed]
+  architecture:
+    states: [accepted, superseded]
+    transitions:
+      accepted: [superseded]
+  design:
+    states: [proposed, accepted, superseded]
+    transitions:
+      proposed: [accepted, superseded]
+      accepted: [superseded]
+  decision:
+    states: [proposed, accepted, rejected, superseded]
+    transitions:
+      proposed: [accepted, rejected, superseded]
+      accepted: [superseded]
+  adr:
+    states: [proposed, accepted, rejected, superseded]
+    transitions:
+      proposed: [accepted, rejected, superseded]
+      accepted: [superseded]
+validation:
+  change:
+    accepted:
+      requiresRoles: [requirement]
+
+# The shared allocator hands out the next ID per prefix, so two worktrees or
+# two authors cannot compute the same number. Stop the checkout's own scan
+# with `antora-tracer next-id --local`.
+idAllocation:
+  endpoint: https://tracerid.conemso.de
+  token: ${TRACER_ID_TOKEN}
