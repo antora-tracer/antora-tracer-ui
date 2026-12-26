@@ -40,3 +40,18 @@ test('export payload carries the whole site scope', () => {
   assert.strictEqual(payload.scope, 'site')
   assert.strictEqual(payload.comments.length, 1)
 })
+
+test('clear drops every comment for the project and reports the count', () => {
+  const store = new Map()
+  global.window = {
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+    },
+  }
+  api.write('P', [{ id: 'x', page: 'P:/x.html' }, { id: 'y', page: 'P:/y.html' }])
+  assert.strictEqual(api.read('P').comments.length, 2)
+  assert.strictEqual(api.clear('P'), 2)
+  assert.deepStrictEqual(api.read('P').comments, [])
+  assert.strictEqual(api.clear('P'), 0, 'clearing an empty store is a no-op')
+})

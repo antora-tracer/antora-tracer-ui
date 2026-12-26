@@ -20,6 +20,14 @@
     try { window.localStorage.setItem(storeKey(project), blob) } catch (e) {}
   }
 
+  // Drop every comment for the project, writing the same empty shape
+  // annotate.js uses. Returns how many were removed so the caller can report it.
+  function clear (project) {
+    var removed = read(project).comments.length
+    write(project, [])
+    return removed
+  }
+
   function pagePath (comment, project) {
     var page = (comment && comment.page) || ''
     var prefix = project ? project + ':' : ''
@@ -121,8 +129,10 @@
     var bar = el('div', 'comments-overview-toolbar')
     var exportBtn = el('button', 'comments-overview-action', 'Export all comments')
     var importBtn = el('button', 'comments-overview-action', 'Import comments')
+    var clearBtn = el('button', 'comments-overview-action comments-overview-danger', 'Delete all comments')
     bar.appendChild(exportBtn)
     bar.appendChild(importBtn)
+    bar.appendChild(clearBtn)
     root.appendChild(bar)
 
     var body = el('div', 'comments-overview-body')
@@ -156,6 +166,16 @@
       input.click()
     })
 
+    clearBtn.addEventListener('click', function () {
+      var count = read(project).comments.length
+      if (!count) return
+      var noun = count === 1 ? 'comment' : 'comments'
+      var prompt = 'Delete all ' + count + ' ' + noun + ' for this site? This cannot be undone.'
+      if (typeof window.confirm === 'function' && !window.confirm(prompt)) return
+      clear(project)
+      reload()
+    })
+
     reload()
   }
 
@@ -163,6 +183,7 @@
     storeKey: storeKey,
     read: read,
     write: write,
+    clear: clear,
     pagePath: pagePath,
     merge: merge,
     render: render,

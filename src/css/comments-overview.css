@@ -18,6 +18,16 @@
   background: var(--color-panel-border, #d6eef2);
 }
 
+.comments-overview-danger {
+  border-color: var(--color-danger, #d9534f);
+  color: var(--color-danger, #d9534f);
+}
+
+.comments-overview-danger:hover {
+  background: var(--color-danger, #d9534f);
+  color: var(--color-white, #fff);
+}
+
 .comments-overview-page {
   margin-top: 1.5rem;
 }

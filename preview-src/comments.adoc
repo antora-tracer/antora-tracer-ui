@@ -3,7 +3,8 @@
 
 Every review comment the browser holds for this site, gathered in one place.
 Each entry links to the comment on the page it was left on; the toolbar exports
-the whole set as one file and imports such a file back.
+the whole set as one file, imports such a file back, and deletes every comment
+for the site.
 
 ++++
 <!-- The attribute needs a value: a bare attribute is valid HTML but not
