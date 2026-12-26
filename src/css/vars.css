@@ -110,6 +110,7 @@
   --code-font-color: var(--body-font-color);
   --example-background: var(--color-white);
   --example-border-color: var(--color-conemso-mid);
+  --item-border-color: var(--color-conemso-light);
   --kbd-background: var(--panel-background);
   --kbd-border-color: var(--color-gray-10);
   --pre-background: var(--panel-background);
@@ -193,6 +194,7 @@ html.dark-theme {
   --code-font-color: #c4c9cc;
   --example-background: #1a2227;
   --example-border-color: #3ea0ad;
+  --item-border-color: #3ea0ad;
   --kbd-background: #1a2227;
   --kbd-border-color: #3ea0ad;
   --pre-background: #1a2227;

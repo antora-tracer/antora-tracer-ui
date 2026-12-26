@@ -713,6 +713,15 @@
   font-weight: var(--body-font-weight-bold);
 }
 
+/* An item is a record, not prose: a left rule and the indent it forces mark
+   where it starts, so a page of items reads as a list rather than as a wall of
+   text. A background tint was tried and dropped: to delimit the block it would
+   need ~1.3:1, and at the 1.10:1 that stayed subtle it only greyed the page. */
+.doc .openblock.tracer {
+  border-left: 4px solid var(--item-border-color);
+  padding: 0.6rem 1rem;
+}
+
 /* Item status glyphs. The Antora Tracer extension emits `tracer-status-<value>`
    on an item block for its authored `status`, with each run of non-alphanumeric
    characters collapsed to `-`. The class is inert until styled here; the rules
