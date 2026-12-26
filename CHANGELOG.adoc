@@ -11,6 +11,7 @@ Upstream releases are tagged `v1.0.0` through `v1.1.3`; the fork point is upstre
 * Resizable sidebar TOC: drag the handle on its left edge (the border with the article) to set its width (150px up to half the viewport). The article reclaims the freed gutter as the TOC narrows, so the content gets the extra room. The width persists in `localStorage`; dragging a collapsed TOC expands it.
 * "Copy versioned URL" button in the page toolbar; copies the canonical URL plus the current hash to the clipboard (hidden on CI).
 * External links in the article open in a new tab.
+* Browser-tab icons from the v2 vector logo pack: `img/favicon.ico` (16/32/48/64) as the fallback and `img/antora-tracer-icon.svg` for browsers that take an SVG favicon.
 
 === Changed
 * Left nav width 300px → 360px.
@@ -19,6 +20,7 @@ Upstream releases are tagged `v1.0.0` through `v1.1.3`; the fork point is upstre
 * Per-section expand/collapse carets in the sidebar TOC, plus an expand/collapse-all toggle in its header (`src/js/11-toc-levels.js`). The TOC list is now nested (`src/js/02-on-this-page.js`) with its left rail kept as one straight line at any depth; the mobile/embedded TOC gets the carets too.
 * Sidebar TOC resize handle now sets the **article** column width (the border between article and TOC) rather than the TOC width. The article starts at the theme's readable cap (`--doc-max-width--desktop`, 852px) and can be dragged wider for those who prefer it, up to the viewport (min 400px); the choice persists in `localStorage['content-width']`. Collapsing the TOC is unchanged.
 * Explicit heading scale for `h2`–`h6` (`src/css/doc.css`). The theme set no size for these, so the UA defaults shrank `h4` to the body size and `h5`/`h6` below it. Every level is now larger than the body text, and `h5`/`h6` are bold like `h3`/`h4`.
+* Header brand mark now uses the v2 vector logo pack's reversed symbol (`img/antora-tracer-symbol-dark.svg`) beside the `{{site.title}}` text, in place of the old raster monogram. The navbar is dark in both themes (`#07424c`, `#0a1619`), so the reversed `-dark` variant is required — the navy lockups sit at 1.3:1 on it. The symbol is used rather than the horizontal lockup because the navbar is 63px tall while the lockup's 220px minimum width needs an ~83px-tall mark. The superseded `logo_icononly_transparent.png` and the unused `fulllogo_nobuffer-right.png` are removed.
 
 == Initial customization (2026-08-01 – 2026-08-05)
 
