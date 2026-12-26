@@ -1,0 +1,71 @@
+= Numbered Headings
+Author Name
+:sectnums:
+:sectnumlevels: 5
+:page-toclevels: 5
+:description: Demo of the sidebar TOC with numbered headings, nested to level 5.
+
+A demo page for the sidebar TOC when section numbering is enabled.
+It nests headings down to level 5, the deepest level AsciiDoc supports, so you
+can check that the numbers appear in the TOC and that the per-section
+expand/collapse carets and the straight left rail still work.
+
+== Getting Started
+
+Introductory prose for the first top-level section.
+
+=== Installation
+
+Prose for a nested section.
+
+==== Requirements
+
+Prose for a section nested two levels deep.
+
+===== Platform Notes
+
+Prose for the deepest section, three levels below its top-level parent.
+
+==== Configuration
+
+More prose.
+
+=== First Steps
+
+More prose.
+
+== Reference
+
+Prose for the second top-level section.
+
+=== Command Line
+
+Prose for a nested section.
+
+==== Options
+
+Prose for a section nested two levels deep.
+
+===== Advanced
+
+Prose for a section nested four levels deep.
+
+====== Deep Dive
+
+Prose for the deepest section, at level 5.
+
+=== Environment
+
+More prose.
+
+== Troubleshooting
+
+Prose for the third top-level section.
+
+=== Common Errors
+
+Prose for a nested section.
+
+== Appendix
+
+Prose for the fourth top-level section.

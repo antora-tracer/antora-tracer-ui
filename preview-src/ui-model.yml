@@ -122,6 +122,9 @@ page:
       urlType: fragment
     - content: Reference
       items:
+      - content: Numbered Headings
+        url: '/xyz/5.2/numbered-headings.html'
+        urlType: internal
       - content: Keyboard Shortcuts
         url: '#'
         urlType: fragment
