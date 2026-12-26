@@ -3,7 +3,12 @@
 This file documents the changes in this theme, which is based on https://github.com/rattermeyer/antora-ui-conemso[antora-ui-conemso] and, through it, the upstream https://gitlab.com/antora/antora-ui-default[Antora Default UI].
 Upstream releases are tagged `v1.0.0` through `v1.1.3`; the fork point is upstream commit `0e38223` (2026-07-16).
 
-== Unreleased (2026-08-30)
+== v1.4.0 (2026-12-26)
+
+=== Added
+* Comment overview page (`src/js/12-comments-overview.js`, `src/css/comments-overview.css`). A page carrying an element with the `data-comments-overview` attribute lists every review comment annotate.js has stored for the site, grouped by page; each entry links to its comment on the page it belongs to (`#an=<id>`), the page and project prefix stripped from the path. One button exports all of the site's comments as a single JSON file, another imports such a file back, merging by comment `id` and keeping each comment on the page it records (never re-homing it to the importing page). annotate.js keeps every comment for a project in a single `localStorage` entry (`annotate:<project>`), but only exposes per-page export/import, so gathering them otherwise meant visiting every page. Offline — `localStorage` only, no backend; the theme's `preview-src/comments.adoc` is a working example.
+
+== v1.3.0 (2026-08-30)
 
 === Added
 * Status glyphs on traceable item titles. An item whose `status` attribute is `draft`, `review`, `approved`, `deprecated`, or `superseded` gets a symbol after its title, driven by the `tracer-status-<value>` class the Antora Tracer extension emits: `✎` draft, `↻` review, `✓` approved, `⚠` deprecated, `⊘` superseded. An unlisted status renders no glyph. The theme's Roboto subsets carry no symbol glyphs, so these rules name symbol-capable system fonts explicitly (`DejaVu Sans`, `Segoe UI Symbol`, `Apple Symbols`, Noto Sans Symbols) to avoid a fallback that renders tofu. The glyph renders at 24px — the largest size whose ink matches the 16px title without growing the title's line box.
