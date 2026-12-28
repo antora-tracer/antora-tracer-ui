@@ -1,11 +1,13 @@
-= Decisions
+= Domain and Business Decisions
 :traceability-links: true
 
-Every choice is a `decision` item: `kind=business` for a domain or workflow choice, `kind=architecture` for a costly-to-reverse software architecture choice.
+A domain or workflow choice is a `decision` item with `kind=business`.
+Costly-to-reverse software architecture choices are `kind=architecture`, on xref:adrs.adoc[Architecture Decisions].
+See xref:guidance/decision.adoc[Decision] for the item template and its links.
 
 [source,asciidoc]
 ----
-[#DEC-NNN, item, role=decision, status=proposed, recorded_by=CHG-NNN, title="<decision>"]
+[#DEC-NNN, item, role=decision, kind=business, status=proposed, recorded_by=CHG-NNN, title="<decision>"]
 --
 Context:: Why this decision is needed.
 Options:: Alternatives with advantages and disadvantages.
@@ -15,16 +17,10 @@ Consequences:: What follows.
 --
 ----
 
-
-
 == Accepted
 
 Add each accepted decision's `include::partial$decisions/<file>.adoc[]` line below.
 An `accepted` decision governs the current workflow.
-
-include::partial$decisions/DEC-053-theme-is-its-own-product.adoc[]
-
-include::partial$decisions/DEC-054-offline-comment-aggregation.adoc[]
 
 == Proposed
 
