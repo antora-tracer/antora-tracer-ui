@@ -4,6 +4,13 @@ A *Decision* records a choice: its context, the options, the option chosen, and 
 
 Status: `proposed` → `accepted` → `rejected` · `superseded`.
 
+== Traceability
+
+Every decision is `recorded_by` the change that produced it.
+An `architecture` decision also `decides` the architecture items it fixes.
+A `business` decision `governs` the use cases whose workflow it sets.
+Two matrices select decisions by `kind`: `architecture-decisions` (decision × architecture) and `business-decisions` (decision × use case).
+
 == Placement
 
 Write each decision as its own partial under `docs/modules/specs/partials/decisions/` and include it from `docs/modules/specs/pages/decisions.adoc`.

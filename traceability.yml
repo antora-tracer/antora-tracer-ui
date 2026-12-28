@@ -50,6 +50,7 @@ roleMetadata:
     initialStatus: draft
   decision:
     initialStatus: proposed
+    kind: [architecture, business]
   architecture:
     initialStatus: accepted
   design:
@@ -115,6 +116,9 @@ relations:
     architecture:
       decides:
         reverse: decided_by
+    use_case:
+      governs:
+        reverse: governed_by
 
 # The relations that record what a past change did rather than what is true
 # now. A link of one of them is not stale when the item it names is retired,
@@ -139,6 +143,20 @@ matrices:
     columns: [requirement]
     coverageRelations:
       requirement: [refines]
+  - name: architecture-decisions
+    description: Architecture decisions traced to the architecture they decide
+    rows: decision
+    rowFilter: "kind == 'architecture'"
+    columns: [architecture]
+    coverageRelations:
+      architecture: [decides]
+  - name: business-decisions
+    description: Business decisions traced to the use cases they govern
+    rows: decision
+    rowFilter: "kind == 'business'"
+    columns: [use_case]
+    coverageRelations:
+      use_case: [governs]
 workflow:
   requirement:
     states: [draft, reviewed, approved, superseded]
